@@ -44,9 +44,11 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .deck-card:active { cursor: grabbing; }
 .deck-caption { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end;
   padding: 2em; text-align: right; color: var(--white); pointer-events: none;
-  background: radial-gradient(ellipse 120% 90% at 100% 100%, rgb(0 0 0 / .85) 0%, rgb(0 0 0 / .5) 40%, rgb(0 0 0 / 0) 75%); }
+  background:
+    linear-gradient(to top, rgb(0 0 0 / .5), rgb(0 0 0 / 0) 45%),
+    radial-gradient(ellipse 120% 90% at 100% 100%, rgb(0 0 0 / .7) 0%, rgb(0 0 0 / .4) 40%, rgb(0 0 0 / 0) 75%); }
 .deck-caption h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: .75em; }
-.deck-caption p { font-size: .8rem; opacity: .85; }
+.deck-caption p { font-size: .7rem; line-height: 1.5; opacity: .85; }
 .deck-hint { font-size: .75rem; opacity: .65; }
 
 .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
@@ -55,5 +57,5 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .expanded-close { position: absolute; top: 16px; right: 16px; }
 .expanded-caption { padding: 2em; }
 .expanded-caption h3 { font-size: 2rem; }
-.expanded-caption p { font-size: 1rem; }
+.expanded-caption p { font-size: .9rem; }
 .cap { font-size: 1.35em; line-height: 1; }

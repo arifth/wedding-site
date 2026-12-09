@@ -43,9 +43,9 @@ export const invitation = {
   ],
   // Replace `src` with real photo paths (put files in /public/gallery). Without `src` a placeholder gradient shows.
   gallery: [
-    { title: 'Awal Bertemu', desc: 'Cerita kami bermula dari pertemuan yang sederhana.', src: '' },
-    { title: 'Perjalanan Kami', desc: 'Tumbuh bersama melewati suka dan duka.', src: '' },
-    { title: 'Lamaran', desc: 'Langkah pertama menuju ikatan yang suci.', src: '' },
-    { title: 'Menuju Hari Bahagia', desc: 'Dengan doa restu, kami siap melangkah bersama.', src: '' },
+    { title: 'Awal Bertemu', desc: 'Cerita kami bermula dari pertemuan yang sederhana, tanpa rencana dan tanpa kata yang istimewa. Dari obrolan singkat itu tumbuh rasa nyaman yang perlahan mengubah segalanya.', src: '' },
+    { title: 'Perjalanan Kami', desc: 'Kami tumbuh bersama melewati hari-hari yang penuh tawa dan juga ujian. Setiap langkah mengajarkan kami untuk saling percaya, saling menguatkan, dan tidak pernah menyerah.', src: '' },
+    { title: 'Lamaran', desc: 'Dengan restu keluarga, kami mengambil langkah pertama menuju ikatan yang suci. Hari itu menjadi awal dari janji untuk berjalan bersama selamanya.', src: '' },
+    { title: 'Menuju Hari Bahagia', desc: 'Dengan doa restu dari keluarga dan sahabat, kami siap melangkah bersama. Kami berharap Anda hadir untuk berbagi kebahagiaan di hari istimewa kami.', src: '' },
   ],
 }
