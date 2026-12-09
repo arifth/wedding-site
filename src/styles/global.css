@@ -40,7 +40,7 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .deck-wrap { padding-bottom: 28px; }
 .deck { position: relative; width: 80%; margin: 0 auto; height: 80vh; height: 80svh; }
 .deck-card { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background-size: cover; background-position: center;
-  box-shadow: 0 10px 30px rgb(0 0 0 / .18); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; will-change: transform; }
+  box-shadow: 0 10px 30px rgb(0 0 0 / .18); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; will-change: transform; }
 .deck-card:active { cursor: grabbing; }
 .deck-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 16px 16px; text-align: right; color: var(--white);
   background: linear-gradient(to top, rgb(0 0 0 / .85), rgb(0 0 0 / 0)); pointer-events: none; }
@@ -50,7 +50,6 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 
 .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
   color: var(--white); background: rgb(0 0 0 / .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.deck-next { position: absolute; z-index: 10; top: 14px; right: 14px; }
 .expanded { position: fixed; z-index: 200; overflow: hidden; background-size: cover; background-position: center; touch-action: none; }
 .expanded-close { position: absolute; top: 16px; right: 16px; }
 .expanded-caption { padding: 120px 24px 32px; }

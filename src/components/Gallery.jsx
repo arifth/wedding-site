@@ -11,11 +11,6 @@ const bgStyle = (it, idx) => ({
   backgroundImage: it.src ? `url(${it.src})` : undefined,
 })
 
-const ArrowIcon = () => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-)
 const CloseIcon = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
     <path d="M6 6l12 12M18 6L6 18" />
@@ -126,6 +121,10 @@ export default function Gallery() {
     const d = drag.current
     if (!d) return
     drag.current = null
+    if (Math.abs(d.dx) < 6) { // a tap, not a swipe
+      expand()
+      return
+    }
     const el = cards.current[d.idx]
     const width = el.offsetWidth
     const velocity = Math.abs(d.dx) / Math.max(performance.now() - d.t, 1) // px per ms
@@ -166,14 +165,11 @@ export default function Gallery() {
             </div>
           </div>
         ))}
-        <button className="icon-btn deck-next" onClick={expand} aria-label="Lihat foto layar penuh">
-          <ArrowIcon />
-        </button>
       </div>
       {expanded && (
         <Expanded item={items[expanded.idx]} idx={expanded.idx} rect={expanded.rect} onClose={() => setExpanded(null)} />
       )}
-      <p data-reveal className="deck-hint">Geser kartu ke kiri atau kanan</p>
+      <p data-reveal className="deck-hint">Geser kartu, ketuk untuk memperbesar</p>
     </section>
   )
 }
