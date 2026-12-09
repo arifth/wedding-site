@@ -19,9 +19,12 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .btn { display: inline-block; padding: 12px 24px; border-radius: 999px; border: 0; font: 600 .9rem Inter, sans-serif; text-decoration: none; cursor: pointer; align-self: center; }
 .btn-light { background: var(--white); color: var(--green-900); }
 .btn-dark { background: var(--green-900); color: var(--white); }
-.tabs { display: flex; background: var(--green-900); border-radius: 999px; padding: 4px; }
-.tab { flex: 1; padding: 10px; border: 0; border-radius: 999px; background: transparent; color: var(--white); font: 500 .85rem Inter, sans-serif; cursor: pointer; }
-.tab.on { background: var(--white); color: var(--green-900); }
+.tabs { position: relative; display: flex; background: var(--green-900); border-radius: 999px; padding: 4px; }
+.tab-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--tab-count, 2)); border-radius: 999px; background: var(--white); }
+.tab { position: relative; flex: 1; padding: 10px; border: 0; border-radius: 999px; background: transparent; color: var(--white); font: 500 .85rem Inter, sans-serif; cursor: pointer; transition: color .3s; }
+.tab.on { color: var(--green-900); }
+.section-full { min-height: 100vh; min-height: 100svh; justify-content: center; }
+.event-body { display: flex; flex-direction: column; gap: 8px; }
 .form { text-align: left; }
 .form label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 500; }
 .form input, .form select, .form textarea { padding: 10px; border: 1px solid #cfdcd8; border-radius: 8px; font: inherit; }
