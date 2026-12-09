@@ -66,8 +66,8 @@ const VISIBLE = 3 // cards shown in the stack, the rest are hidden behind
 // Resting pose per depth: the top card is solid and in colour, the ones behind fan out in grey.
 const POSES = [
   { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, filter: 'grayscale(0) brightness(1)' },
-  { x: -8, y: 4, rotation: -4, scale: 0.95, opacity: 1, filter: 'grayscale(1) brightness(0.95)' },
-  { x: 9, y: 8, rotation: 5, scale: 0.9, opacity: 1, filter: 'grayscale(1) brightness(0.85)' },
+  { x: -8, y: 4, rotation: -4, scale: 0.95, opacity: 1, filter: 'grayscale(1) brightness(1.3)' },
+  { x: 9, y: 8, rotation: 5, scale: 0.9, opacity: 1, filter: 'grayscale(1) brightness(1.15)' },
 ]
 
 export default function Gallery() {
