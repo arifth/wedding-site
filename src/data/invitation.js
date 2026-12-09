@@ -42,11 +42,11 @@ export const invitation = {
     },
   ],
   // `video` is optional: the card shows `src` as a frozen frame and plays the video when opened.
-  // Replace `src` with real photo paths (put files in /public/gallery). Without `src` a placeholder gradient shows.
+  // Media lives in /public/media (sources in /cards). Without `src` a placeholder colour shows.
   gallery: [
-    { title: 'Awal Bertemu', desc: 'Cerita kami bermula dari pertemuan yang sederhana, tanpa rencana dan tanpa kata yang istimewa. Dari obrolan singkat itu tumbuh rasa nyaman yang perlahan mengubah segalanya.', src: '/media/gallery-1.jpg', video: '/media/gallery-1.mp4' },
-    { title: 'Perjalanan Kami', desc: 'Kami tumbuh bersama melewati hari-hari yang penuh tawa dan juga ujian. Setiap langkah mengajarkan kami untuk saling percaya, saling menguatkan, dan tidak pernah menyerah.', src: '' },
-    { title: 'Lamaran', desc: 'Dengan restu keluarga, kami mengambil langkah pertama menuju ikatan yang suci. Hari itu menjadi awal dari janji untuk berjalan bersama selamanya.', src: '' },
+    { title: 'Awal Bertemu', desc: 'Cerita kami bermula dari pertemuan yang sederhana, tanpa rencana dan tanpa kata yang istimewa. Dari obrolan singkat itu tumbuh rasa nyaman yang perlahan mengubah segalanya.', src: '/media/card1.jpg', video: '/media/card1.mp4' },
+    { title: 'Perjalanan Kami', desc: 'Kami tumbuh bersama melewati hari-hari yang penuh tawa dan juga ujian. Setiap langkah mengajarkan kami untuk saling percaya, saling menguatkan, dan tidak pernah menyerah.', src: '/media/card2.jpg' },
+    { title: 'Lamaran', desc: 'Dengan restu keluarga, kami mengambil langkah pertama menuju ikatan yang suci. Hari itu menjadi awal dari janji untuk berjalan bersama selamanya.', src: '/media/card3.jpg', video: '/media/card3.mp4' },
     { title: 'Menuju Hari Bahagia', desc: 'Dengan doa restu dari keluarga dan sahabat, kami siap melangkah bersama. Kami berharap Anda hadir untuk berbagi kebahagiaan di hari istimewa kami.', src: '' },
   ],
 }
