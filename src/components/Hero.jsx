@@ -7,7 +7,7 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       // Slide in from the side (alternating left/right) while fading in.
       gsap.from('[data-hero]', {
-        x: (i) => (i % 2 === 0 ? -80 : 80),
+        x: (i) => (i % 2 === 0 ? -24 : 24),
         opacity: 0,
         duration: 1.1,
         ease: 'power3.out',
