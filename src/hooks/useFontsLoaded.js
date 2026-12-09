@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 const FONTS = [
-  '400 1em "Great Vibes"',
+  '400 1em "Parisienne"',
   '400 1em "Cormorant Garamond"',
   '600 1em "Cormorant Garamond"',
   '700 1em "Cormorant Garamond"',
