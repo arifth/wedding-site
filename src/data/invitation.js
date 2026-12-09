@@ -41,4 +41,11 @@ export const invitation = {
       map: mapsUrl('Hotel Grand Travello, Jl. Grand Kota Bintang, Bekasi Barat'),
     },
   ],
+  // Replace `src` with real photo paths (put files in /public/gallery). Without `src` a placeholder gradient shows.
+  gallery: [
+    { title: 'Awal Bertemu', desc: 'Cerita kami bermula dari pertemuan yang sederhana.', src: '' },
+    { title: 'Perjalanan Kami', desc: 'Tumbuh bersama melewati suka dan duka.', src: '' },
+    { title: 'Lamaran', desc: 'Langkah pertama menuju ikatan yang suci.', src: '' },
+    { title: 'Menuju Hari Bahagia', desc: 'Dengan doa restu, kami siap melangkah bersama.', src: '' },
+  ],
 }

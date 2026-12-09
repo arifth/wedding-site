@@ -22,8 +22,6 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .tabs { display: flex; background: var(--green-900); border-radius: 999px; padding: 4px; }
 .tab { flex: 1; padding: 10px; border: 0; border-radius: 999px; background: transparent; color: var(--white); font: 500 .85rem Inter, sans-serif; cursor: pointer; }
 .tab.on { background: var(--white); color: var(--green-900); }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.photo { aspect-ratio: 3/4; background: var(--white); border-radius: 12px; }
 .form { text-align: left; }
 .form label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 500; }
 .form input, .form select, .form textarea { padding: 10px; border: 1px solid #cfdcd8; border-radius: 8px; font: inherit; }
@@ -38,3 +36,14 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .amp { font-size: 2.4rem; line-height: 1; }
 .guest { font-size: 2.2rem; font-weight: 400; }
 .btn:disabled { opacity: .6; cursor: default; }
+
+.deck-wrap { padding-bottom: 28px; }
+.deck { position: relative; width: 80%; margin: 0 auto; aspect-ratio: 3 / 4; }
+.deck-card { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background-size: cover; background-position: center;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .18); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; will-change: transform; }
+.deck-card:active { cursor: grabbing; }
+.deck-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 16px 16px; text-align: right; color: var(--white);
+  background: linear-gradient(to top, rgb(0 0 0 / .85), rgb(0 0 0 / 0)); pointer-events: none; }
+.deck-caption h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
+.deck-caption p { font-size: .8rem; opacity: .85; }
+.deck-hint { font-size: .75rem; opacity: .65; }
