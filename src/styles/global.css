@@ -23,8 +23,8 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .tab-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--tab-count, 2)); border-radius: 999px; background: var(--white); }
 .tab { position: relative; flex: 1; padding: 10px; border: 0; border-radius: 999px; background: transparent; color: var(--white); font: 500 .85rem Inter, sans-serif; cursor: pointer; transition: color .3s; }
 .tab.on { color: var(--green-900); }
-.section-full { min-height: 100vh; min-height: 100svh; justify-content: center; }
-.event-stack { display: grid; }
+.section-full { min-height: 100vh; min-height: 100svh; }
+.event-stack { display: grid; flex: 1; } /* card stretches to the bottom of the viewport */
 .event-body { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
 .event-body.is-hidden { visibility: hidden; }
 .form { text-align: left; }
