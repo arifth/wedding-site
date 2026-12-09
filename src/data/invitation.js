@@ -1,0 +1,44 @@
+// Single source of truth for invitation wording.
+const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+
+export const invitation = {
+  shortNames: 'Arif & Livvya',
+  dateLong: 'Minggu, 20 Desember 2026',
+  salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+  salamClosing: "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
+  opening: 'Maha Suci Allah SWT yang menciptakan manusia berpasang-pasangan.',
+  invite: 'Kami mengharap kehadiran Bapak/Ibu/Saudara/Saudari pada acara Akad & Intimate Wedding:',
+  thanks: 'Atas kehadiran serta doa restunya, kami mengucapkan banyak terimakasih.',
+  people: [
+    {
+      role: 'Mempelai Pria',
+      name: 'Arif Muhamad Thalhah',
+      parents: 'Putra Pertama dari Bapak Salnoveri dan Ibu (Almh.) Rildafarni - Ibu Iin',
+    },
+    {
+      role: 'Mempelai Wanita',
+      name: 'Livvya Laksmitha Cahyaningtyas',
+      parents: 'Putri Pertama dari Bapak (Alm.) Widodo Laksana Nurtjahjo - Bapak Sumarno dan Ibu Devi',
+    },
+  ],
+  events: [
+    {
+      key: 'akad',
+      tab: 'Akad Nikah',
+      date: 'Minggu, 20 Desember 2026',
+      time: 'Pukul 07.30 WIB',
+      venue: 'Masjid Baiturrahman Grand Galaxy',
+      address: 'Jl. Taman Agave VIII, RT.006/RW.014, Jaka Setia, Kec. Bekasi Sel., Kota Bks, Jawa Barat 17147',
+      map: mapsUrl('Masjid Baiturrahman Grand Galaxy, Jl. Taman Agave VIII, Bekasi Selatan'),
+    },
+    {
+      key: 'intimate',
+      tab: 'Intimate Wedding',
+      date: 'Minggu, 20 Desember 2026',
+      time: 'Pukul 11.00 - 13.00 WIB',
+      venue: 'Hotel Grand Travello',
+      address: 'Jl. Grand Kota Bintang RT.006/RW.017, Jakasampurna, Kec. Bekasi Bar., Kota Bks, Jawa Barat 17145',
+      map: mapsUrl('Hotel Grand Travello, Jl. Grand Kota Bintang, Bekasi Barat'),
+    },
+  ],
+}

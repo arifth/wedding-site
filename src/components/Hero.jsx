@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { invitation as inv } from '../data/invitation.js'
 
 export default function Hero({ ready }) {
   const ref = useRef(null)
@@ -20,11 +21,11 @@ export default function Hero({ ready }) {
   }, [ready])
   return (
     <header className="hero" ref={ref}>
-      <p data-hero className="eyebrow">The Wedding Of</p>
-      <h1 data-hero className="script">Nama &amp; Nama</h1>
-      <p data-hero>Sabtu, 17 Desember 2026</p>
-      <p data-hero className="small">Kami mengundang Anda untuk hadir dan memberikan doa restu.</p>
-      <a data-hero className="btn btn-light" href="#rsvp">Buka Undangan</a>
+      <p data-hero className="eyebrow">Akad &amp; Intimate Wedding</p>
+      <h1 data-hero className="script">{inv.shortNames}</h1>
+      <p data-hero>{inv.dateLong}</p>
+      <p data-hero className="small">{inv.thanks}</p>
+      <a data-hero className="btn btn-light" href="#acara">Buka Undangan</a>
     </header>
   )
 }

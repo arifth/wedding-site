@@ -34,3 +34,5 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .loader-bar { width: 120px; height: 2px; background: rgb(255 255 255 / .25); overflow: hidden; border-radius: 2px; }
 .loader-bar span { display: block; height: 100%; width: 40%; background: var(--white); animation: loader-slide 1.1s ease-in-out infinite; }
 @keyframes loader-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.amp { font-size: 2.4rem; line-height: 1; }

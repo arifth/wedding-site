@@ -18,7 +18,7 @@ export default function Loader({ done, onHidden }) {
   if (gone) return null
   return (
     <div className="loader" ref={ref} role="status" aria-live="polite">
-      <p className="script loader-title">Nama &amp; Nama</p>
+      <p className="script loader-title">Arif &amp; Livvya</p>
       <div className="loader-bar" aria-hidden="true"><span /></div>
       <p className="eyebrow">Memuat undangan</p>
     </div>
