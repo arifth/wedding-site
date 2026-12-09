@@ -1,0 +1,21 @@
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+
+export default function Hero() {
+  const ref = useRef(null)
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-hero]', { y: 24, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.2 })
+    }, ref)
+    return () => ctx.revert()
+  }, [])
+  return (
+    <header className="hero" ref={ref}>
+      <p data-hero className="eyebrow">The Wedding Of</p>
+      <h1 data-hero className="script">Nama &amp; Nama</h1>
+      <p data-hero>Sabtu, 17 Desember 2026</p>
+      <p data-hero className="small">Kami mengundang Anda untuk hadir dan memberikan doa restu.</p>
+      <a data-hero className="btn btn-light" href="#rsvp">Buka Undangan</a>
+    </header>
+  )
+}

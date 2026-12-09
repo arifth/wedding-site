@@ -1,0 +1,31 @@
+:root {
+  --green-900: #2f5a52; --green-700: #3f7469; --green-100: #e6efec; --ink: #25352f; --white: #fff;
+}
+* { box-sizing: border-box; margin: 0; }
+html.lenis, html.lenis body { height: auto; }
+body { font-family: Inter, sans-serif; color: var(--ink); background: var(--green-100); line-height: 1.6; }
+.page { max-width: 480px; margin: 0 auto; background: var(--green-100); overflow-x: hidden; }
+.script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+.title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
+.eyebrow { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+.small { font-size: .85rem; opacity: .85; }
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 12px; padding: 32px; text-align: center; color: var(--white);
+  background: linear-gradient(180deg, var(--green-900), var(--green-700)); }
+.hero h1 { font-size: 3.4rem; line-height: 1.1; }
+.section { padding: 56px 24px; display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: stretch; }
+.card { background: var(--white); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / .06); }
+.card .script { font-size: 2rem; }
+.btn { display: inline-block; padding: 12px 24px; border-radius: 999px; border: 0; font: 600 .9rem Inter, sans-serif; text-decoration: none; cursor: pointer; align-self: center; }
+.btn-light { background: var(--white); color: var(--green-900); }
+.btn-dark { background: var(--green-900); color: var(--white); }
+.tabs { display: flex; background: var(--green-900); border-radius: 999px; padding: 4px; }
+.tab { flex: 1; padding: 10px; border: 0; border-radius: 999px; background: transparent; color: var(--white); font: 500 .85rem Inter, sans-serif; cursor: pointer; }
+.tab.on { background: var(--white); color: var(--green-900); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.photo { aspect-ratio: 3/4; background: var(--white); border-radius: 12px; }
+.form { text-align: left; }
+.form label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 500; }
+.form input, .form select, .form textarea { padding: 10px; border: 1px solid #cfdcd8; border-radius: 8px; font: inherit; }
+.footer { padding: 48px 24px; text-align: center; background: var(--green-900); color: var(--white); }
+.footer .script { font-size: 2.2rem; }
