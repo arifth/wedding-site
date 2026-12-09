@@ -1,9 +1,13 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 
-export default function Hero() {
+export default function Hero({ ready }) {
   const ref = useRef(null)
   useLayoutEffect(() => {
+    if (!ready) {
+      gsap.set(ref.current.querySelectorAll('[data-hero]'), { opacity: 0 }) // hidden until the loader is gone
+      return
+    }
     const ctx = gsap.context(() => {
       // Slide in from the side (alternating left/right) while fading in.
       gsap.from('[data-hero]', {
@@ -15,7 +19,7 @@ export default function Hero() {
       })
     }, ref)
     return () => ctx.revert()
-  }, [])
+  }, [ready])
   return (
     <header className="hero" ref={ref}>
       <p data-hero className="eyebrow">The Wedding Of</p>

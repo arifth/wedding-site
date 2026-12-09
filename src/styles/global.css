@@ -29,3 +29,8 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .form input, .form select, .form textarea { padding: 10px; border: 1px solid #cfdcd8; border-radius: 8px; font: inherit; }
 .footer { padding: 48px 24px; text-align: center; background: var(--green-900); color: var(--white); }
 .footer .script { font-size: 2.2rem; }
+.loader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--white); background: var(--green-900); }
+.loader-title { font-size: 2.6rem; }
+.loader-bar { width: 120px; height: 2px; background: rgb(255 255 255 / .25); overflow: hidden; border-radius: 2px; }
+.loader-bar span { display: block; height: 100%; width: 40%; background: var(--white); animation: loader-slide 1.1s ease-in-out infinite; }
+@keyframes loader-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
