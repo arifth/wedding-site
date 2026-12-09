@@ -63,11 +63,11 @@ function Expanded({ item, idx, rect, onClose }) {
 }
 
 const VISIBLE = 3 // cards shown in the stack, the rest are hidden behind
-// Resting pose per depth: the cards behind the top one fan out, tilted and fading.
+// Resting pose per depth: the top card is solid and in colour, the ones behind fan out in grey.
 const POSES = [
-  { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 },
-  { x: -8, y: 4, rotation: -4, scale: 0.95, opacity: 0.6 },
-  { x: 9, y: 8, rotation: 5, scale: 0.9, opacity: 0.35 },
+  { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, filter: 'grayscale(0) brightness(1)' },
+  { x: -8, y: 4, rotation: -4, scale: 0.95, opacity: 1, filter: 'grayscale(1) brightness(0.95)' },
+  { x: 9, y: 8, rotation: 5, scale: 0.9, opacity: 1, filter: 'grayscale(1) brightness(0.85)' },
 ]
 
 export default function Gallery() {
@@ -132,7 +132,7 @@ export default function Gallery() {
       const dir = d.dx > 0 ? 1 : -1
       busy.current = true
       gsap.to(el, {
-        x: dir * window.innerWidth, rotation: dir * 20, opacity: 0, duration: 0.35, ease: 'power2.in',
+        x: dir * window.innerWidth, rotation: dir * 20, duration: 0.35, ease: 'power2.in',
         onComplete: () => {
           gsap.set(el, { x: 0, rotation: 0, opacity: 0 }) // reset before it goes to the back
           setOrder((o) => [...o.slice(1), o[0]])
