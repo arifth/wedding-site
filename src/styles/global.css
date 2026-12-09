@@ -6,7 +6,7 @@ html.lenis, html.lenis body { height: auto; }
 body { font-family: Inter, sans-serif; color: var(--ink); background: var(--green-100); line-height: 1.6; }
 .page { max-width: 480px; margin: 0 auto; background: var(--green-100); overflow-x: hidden; }
 .script { font-family: 'Great Vibes', cursive; font-weight: 400; }
-.title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
+.title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; line-height: 1.25; }
 .eyebrow { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
 .small { font-size: .85rem; opacity: .85; }
 .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center;
