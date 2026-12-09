@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import useSmoothScroll from './hooks/useSmoothScroll.js'
@@ -11,8 +11,6 @@ import Events from './components/Events.jsx'
 import Gallery from './components/Gallery.jsx'
 import Rsvp from './components/Rsvp.jsx'
 import Footer from './components/Footer.jsx'
-
-const RingCanvas = lazy(() => import('./components/RingCanvas.jsx')) // keeps three.js out of the first load
 
 export default function App() {
   useSmoothScroll()
@@ -31,12 +29,6 @@ export default function App() {
     ScrollTrigger.refresh()
   }, [opened])
   return (
-    <>
-    {opened && (
-      <Suspense fallback={null}>
-        <RingCanvas />
-      </Suspense>
-    )}
     <main className="page">
       <Loader done={fontsLoaded} onHidden={onHidden} />
       {!opened && <Hero ready={revealed} onOpen={() => setOpened(true)} />}
@@ -51,6 +43,5 @@ export default function App() {
         </div>
       )}
     </main>
-    </>
   )
 }
