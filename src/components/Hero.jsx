@@ -5,7 +5,14 @@ export default function Hero() {
   const ref = useRef(null)
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('[data-hero]', { y: 24, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.2 })
+      // Slide in from the side (alternating left/right) while fading in.
+      gsap.from('[data-hero]', {
+        x: (i) => (i % 2 === 0 ? -80 : 80),
+        opacity: 0,
+        duration: 1.1,
+        ease: 'power3.out',
+        stagger: 0.2,
+      })
     }, ref)
     return () => ctx.revert()
   }, [])
