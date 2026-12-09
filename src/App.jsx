@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import useSmoothScroll from './hooks/useSmoothScroll.js'
 import useFontsLoaded from './hooks/useFontsLoaded.js'
 import Loader from './components/Loader.jsx'
@@ -15,19 +17,31 @@ export default function App() {
   const fontsLoaded = useFontsLoaded()
   const [revealed, setRevealed] = useState(false)
   const onHidden = useCallback(() => setRevealed(true), [])
+  const [opened, setOpened] = useState(false)
+  const contentRef = useRef(null)
   useEffect(() => {
-    document.body.style.overflow = revealed ? '' : 'hidden' // no scrolling behind the loader
-  }, [revealed])
+    document.body.style.overflow = opened ? '' : 'hidden' // no scrolling behind the loader
+  }, [opened])
+  useEffect(() => {
+    if (!opened) return
+    window.scrollTo(0, 0)
+    gsap.fromTo(contentRef.current, { opacity: 0 }, { opacity: 1, duration: 1, ease: 'power2.out' })
+    ScrollTrigger.refresh()
+  }, [opened])
   return (
     <main className="page">
       <Loader done={fontsLoaded} onHidden={onHidden} />
-      <Hero ready={revealed} />
-      <Greeting />
-      <Couple />
-      <Events />
-      <Gallery />
-      <Rsvp />
-      <Footer />
+      {!opened && <Hero ready={revealed} onOpen={() => setOpened(true)} />}
+      {opened && (
+        <div ref={contentRef}>
+          <Greeting />
+          <Couple />
+          <Events />
+          <Gallery />
+          <Rsvp />
+          <Footer />
+        </div>
+      )}
     </main>
   )
 }

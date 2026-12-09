@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { invitation as inv } from '../data/invitation.js'
 
-export default function Hero({ ready }) {
+export default function Hero({ ready, onOpen }) {
   const ref = useRef(null)
   useLayoutEffect(() => {
     if (!ready) {
@@ -19,13 +19,16 @@ export default function Hero({ ready }) {
     }, ref)
     return () => ctx.revert()
   }, [ready])
+  const open = () => {
+    gsap.to(ref.current, { opacity: 0, duration: 0.8, ease: 'power2.inOut', onComplete: onOpen })
+  }
   return (
     <header className="hero" ref={ref}>
       <p data-hero className="eyebrow">Akad &amp; Intimate Wedding</p>
       <h1 data-hero className="script">{inv.shortNames}</h1>
       <p data-hero>{inv.dateLong}</p>
       <p data-hero className="small">{inv.thanks}</p>
-      <a data-hero className="btn btn-light" href="#acara">Buka Undangan</a>
+      <button data-hero className="btn btn-light" type="button" onClick={open} disabled={!ready}>Buka Undangan</button>
     </header>
   )
 }
