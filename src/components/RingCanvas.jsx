@@ -6,8 +6,9 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 const MODEL_URL = '/models/ring.glb'
 const TURNS = 3 // full rotations from the top to the bottom of the page
+const LEAN_LEFT = 12 * (Math.PI / 180) // tilt of the ring towards the left, in radians
 
-// Fixed full-viewport canvas behind the content. The ring spins as the page scrolls.
+// Small fixed canvas in the bottom-right corner, in front of the content. The ring spins as the page scrolls.
 export default function RingCanvas() {
   const canvasRef = useRef(null)
 
@@ -32,7 +33,8 @@ export default function RingCanvas() {
     scene.add(pivot)
 
     const resize = () => {
-      const { innerWidth: w, innerHeight: h } = window
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
       renderer.setSize(w, h, false)
       camera.aspect = w / h
       camera.updateProjectionMatrix()
@@ -61,7 +63,8 @@ export default function RingCanvas() {
       const progress = max > 0 ? window.scrollY / max : 0
       current += (progress - current) * 0.08 // ease toward the scroll position
       pivot.rotation.y = current * Math.PI * 2 * TURNS
-      pivot.rotation.x = 0.35 + Math.sin(current * Math.PI * 2) * 0.15
+      pivot.rotation.x = 0.35
+      pivot.rotation.z = LEAN_LEFT
       renderer.render(scene, camera)
       raf = requestAnimationFrame(tick)
     }
