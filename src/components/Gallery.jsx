@@ -6,6 +6,12 @@ import { invitation as inv } from '../data/invitation.js'
 const items = inv.gallery
 const PLACEHOLDERS = ['#3f7469', '#5b8f84', '#2f5a52', '#7aa89d']
 const VISIBLE = 3 // cards shown in the stack, the rest are hidden behind
+// Resting pose per depth: the cards behind the top one fan out, tilted and fading.
+const POSES = [
+  { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 },
+  { x: -18, y: 6, rotation: -7, scale: 0.95, opacity: 0.6 },
+  { x: 20, y: 12, rotation: 9, scale: 0.9, opacity: 0.35 },
+]
 
 export default function Gallery() {
   const ref = useReveal()
@@ -17,13 +23,12 @@ export default function Gallery() {
   // Lay the stack out: each card sits a little lower and smaller than the one above it.
   useLayoutEffect(() => {
     order.forEach((idx, depth) => {
+      const pose = POSES[Math.min(depth, VISIBLE - 1)]
       gsap.to(cards.current[idx], {
-        x: 0, rotation: 0,
-        y: Math.min(depth, VISIBLE - 1) * 14,
-        scale: 1 - Math.min(depth, VISIBLE - 1) * 0.06,
-        opacity: depth < VISIBLE ? 1 : 0,
+        ...pose,
+        opacity: depth < VISIBLE ? pose.opacity : 0,
         zIndex: items.length - depth,
-        duration: 0.5, ease: 'power3.out', overwrite: true,
+        duration: 0.6, ease: 'power3.out', overwrite: true,
         onComplete: () => { busy.current = false },
       })
     })
