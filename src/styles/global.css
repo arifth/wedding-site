@@ -43,7 +43,7 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
   box-shadow: 0 10px 30px rgb(0 0 0 / .18); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; will-change: transform; }
 .deck-card:active { cursor: grabbing; }
 .deck-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 72px 16px 16px; text-align: right; color: var(--white);
-  background: linear-gradient(to top, rgb(0 0 0 / .85), rgb(0 0 0 / 0)); pointer-events: none; }
+  background: linear-gradient(to top, rgb(0 0 0 / .55), rgb(0 0 0 / 0)); pointer-events: none; }
 .deck-caption h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
 .deck-caption p { font-size: .8rem; opacity: .85; }
 .deck-hint { font-size: .75rem; opacity: .65; }
