@@ -4,7 +4,7 @@
 * { box-sizing: border-box; margin: 0; }
 html.lenis, html.lenis body { height: auto; }
 body { font-family: Inter, sans-serif; color: var(--ink); background: var(--green-100); line-height: 1.6; }
-.page { max-width: 480px; margin: 0 auto; background: var(--green-100); overflow-x: hidden; }
+.page { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; overflow-x: hidden; }
 .script { font-family: 'Great Vibes', cursive; font-weight: 400; }
 .title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
 .eyebrow { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
@@ -59,3 +59,5 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .expanded-caption h3 { font-size: 2rem; }
 .expanded-caption p { font-size: .9rem; }
 .cap { font-size: 1.35em; line-height: 1; }
+
+.ring-canvas { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100vh; height: 100svh; pointer-events: none; opacity: 0; }
