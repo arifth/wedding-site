@@ -28,3 +28,4 @@ Repository secrets:
 
 One-time VPS setup: create `$VPS_PATH`, add the deploy public key to `~/.ssh/authorized_keys`,
 install `rsync`, and point nginx at `$VPS_PATH/current` (see `deploy/nginx.conf.example`).
+# wedding-site
