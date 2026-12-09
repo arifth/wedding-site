@@ -24,7 +24,9 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .tab { position: relative; flex: 1; padding: 10px; border: 0; border-radius: 999px; background: transparent; color: var(--white); font: 500 .85rem Inter, sans-serif; cursor: pointer; transition: color .3s; }
 .tab.on { color: var(--green-900); }
 .section-full { min-height: 100vh; min-height: 100svh; justify-content: center; }
-.event-body { display: flex; flex-direction: column; gap: 8px; }
+.event-stack { display: grid; }
+.event-body { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.event-body.is-hidden { visibility: hidden; }
 .form { text-align: left; }
 .form label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; font-weight: 500; }
 .form input, .form select, .form textarea { padding: 10px; border: 1px solid #cfdcd8; border-radius: 8px; font: inherit; }
