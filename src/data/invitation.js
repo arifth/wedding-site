@@ -49,4 +49,17 @@ export const invitation = {
     { title: 'Lamaran', desc: 'Dengan restu keluarga, kami mengambil langkah pertama menuju ikatan yang suci. Hari itu menjadi awal dari janji untuk berjalan bersama selamanya.', src: '/media/card3.jpg', video: '/media/card3.mp4' },
     { title: 'Menuju Hari Bahagia', desc: 'Dengan doa restu dari keluarga dan sahabat, kami siap melangkah bersama. Kami berharap Anda hadir untuk berbagi kebahagiaan di hari istimewa kami.', src: '' },
   ],
+  // TODO: DUMMY DATA, replace with the real accounts and address before sharing the link.
+  gift: {
+    intro: 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberikan tanda kasih, Anda dapat memberikannya melalui:',
+    accounts: [
+      { bank: 'BCA', number: '1234567890', holder: 'Arif Muhamad Thalhah' },
+      { bank: 'Mandiri', number: '0987654321000', holder: 'Livvya Laksmitha Cahyaningtyas' },
+    ],
+    address: {
+      recipient: 'Arif Muhamad Thalhah',
+      phone: '0812-3456-7890',
+      lines: 'Jl. Contoh Alamat No. 123, RT.001/RW.002, Kel. Contoh, Kec. Contoh, Kota Bekasi, Jawa Barat 17100',
+    },
+  },
 }

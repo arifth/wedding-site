@@ -9,6 +9,7 @@ import Greeting from './components/Greeting.jsx'
 import Couple from './components/Couple.jsx'
 import Events from './components/Events.jsx'
 import Gallery from './components/Gallery.jsx'
+import Gift from './components/Gift.jsx'
 import Rsvp from './components/Rsvp.jsx'
 import Footer from './components/Footer.jsx'
 
@@ -38,6 +39,7 @@ export default function App() {
           <Couple />
           <Events />
           <Gallery />
+          <Gift />
           <Rsvp />
           <Footer />
         </div>
