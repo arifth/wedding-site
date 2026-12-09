@@ -59,8 +59,9 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
   color: var(--white); background: rgb(0 0 0 / .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .expanded { position: fixed; z-index: 200; overflow: hidden; background-size: cover; background-position: center; touch-action: none; }
-.expanded-close { position: absolute; bottom: 2em; left: 2em; }
-.expanded-caption { padding: 2em; }
+.expanded-close { position: absolute; z-index: 1; bottom: 2em; left: 2em; }
+/* Left padding = button offset (2em) + button width (44px) + 24px gap, so the text never touches the X. */
+.expanded-caption { padding: 2em 2em 2em calc(2em + 44px + 24px); }
 .expanded-caption h3 { font-size: 2rem; }
 .expanded-caption p { font-size: .9rem; }
 .cap { font-size: 1.35em; line-height: 1; }
