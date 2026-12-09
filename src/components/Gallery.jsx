@@ -149,7 +149,7 @@ export default function Gallery() {
   return (
     <section className="section deck-wrap" ref={ref}>
       <p data-reveal className="eyebrow">Galeri</p>
-      <h2 data-reveal className="script title">Our Story</h2>
+      <h2 data-reveal className="title story-title">Our Story</h2>
       <div data-reveal className="deck">
         {items.map((it, idx) => (
           <div

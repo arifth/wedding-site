@@ -4,6 +4,7 @@ const FONTS = [
   '400 1em "Great Vibes"',
   '400 1em "Cormorant Garamond"',
   '600 1em "Cormorant Garamond"',
+  '700 1em "Cormorant Garamond"',
   '400 1em Inter',
   '500 1em Inter',
   '600 1em Inter',
