@@ -38,7 +38,7 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .btn:disabled { opacity: .6; cursor: default; }
 
 .deck-wrap { padding-bottom: 28px; }
-.deck { position: relative; width: 80%; margin: 0 auto; aspect-ratio: 9 / 14; }
+.deck { position: relative; width: 80%; margin: 0 auto; height: 80vh; height: 80svh; }
 .deck-card { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background-size: cover; background-position: center;
   box-shadow: 0 10px 30px rgb(0 0 0 / .18); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; will-change: transform; }
 .deck-card:active { cursor: grabbing; }
@@ -47,3 +47,12 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .deck-caption h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
 .deck-caption p { font-size: .8rem; opacity: .85; }
 .deck-hint { font-size: .75rem; opacity: .65; }
+
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  color: var(--white); background: rgb(0 0 0 / .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.deck-next { position: absolute; z-index: 10; top: 14px; right: 14px; }
+.expanded { position: fixed; z-index: 200; overflow: hidden; background-size: cover; background-position: center; touch-action: none; }
+.expanded-close { position: absolute; top: 16px; right: 16px; }
+.expanded-caption { padding: 120px 24px 32px; }
+.expanded-caption h3 { font-size: 2rem; }
+.expanded-caption p { font-size: 1rem; }
