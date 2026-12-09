@@ -9,8 +9,8 @@ const VISIBLE = 3 // cards shown in the stack, the rest are hidden behind
 // Resting pose per depth: the cards behind the top one fan out, tilted and fading.
 const POSES = [
   { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 },
-  { x: -18, y: 6, rotation: -7, scale: 0.95, opacity: 0.6 },
-  { x: 20, y: 12, rotation: 9, scale: 0.9, opacity: 0.35 },
+  { x: -8, y: 4, rotation: -4, scale: 0.95, opacity: 0.6 },
+  { x: 9, y: 8, rotation: 5, scale: 0.9, opacity: 0.35 },
 ]
 
 export default function Gallery() {
