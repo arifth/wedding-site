@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 const MODEL_URL = '/models/ring.glb'
 const TURNS = 3 // full rotations from the top to the bottom of the page
-const LEAN_LEFT = 12 * (Math.PI / 180) // tilt of the ring towards the left, in radians
+const EASE = 0.035 // lower = lazier, the ring keeps coasting for a while after scrolling stops
 
 // Small fixed canvas in the bottom-right corner, in front of the content. The ring spins as the page scrolls.
 export default function RingCanvas() {
@@ -61,10 +61,8 @@ export default function RingCanvas() {
     const tick = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight
       const progress = max > 0 ? window.scrollY / max : 0
-      current += (progress - current) * 0.08 // ease toward the scroll position
+      current += (progress - current) * EASE // ease toward the scroll position
       pivot.rotation.y = current * Math.PI * 2 * TURNS
-      pivot.rotation.x = 0.35
-      pivot.rotation.z = LEAN_LEFT
       renderer.render(scene, camera)
       raf = requestAnimationFrame(tick)
     }
