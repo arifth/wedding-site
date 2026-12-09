@@ -50,6 +50,9 @@ function Expanded({ item, idx, rect, onClose }) {
 
   return createPortal(
     <div ref={ref} className="expanded" style={bgStyle(item, idx)} data-lenis-prevent role="dialog" aria-label={item.title}>
+      {item.video && (
+        <video className="deck-media" src={item.video} poster={item.src} autoPlay muted loop playsInline />
+      )}
       <button className="icon-btn expanded-ui expanded-close" onClick={close} aria-label="Tutup">
         <CloseIcon />
       </button>
@@ -159,6 +162,9 @@ export default function Gallery() {
             onPointerUp={up}
             onPointerCancel={up}
           >
+            {it.video && (
+              <video className="deck-media" src={it.video} poster={it.src} muted playsInline preload="metadata" />
+            )}
             <div className="deck-caption">
               <h3>{it.title}</h3>
               <p>{it.desc}</p>
