@@ -58,7 +58,6 @@ export const invitation = {
     { title: 'Lamaran', desc: 'Dengan restu keluarga, kami mengambil langkah pertama menuju ikatan yang suci. Hari itu menjadi awal dari janji untuk berjalan bersama selamanya.', src: '/media/card3.jpg', video: '/media/card3.mp4' },
     { title: 'Menuju Hari Bahagia', desc: 'Dengan doa restu dari keluarga dan sahabat, kami siap melangkah bersama. Kami berharap Anda hadir untuk berbagi kebahagiaan di hari istimewa kami.', src: '' },
   ],
-  // TODO: `address.phone` is still a placeholder.
   gift: {
     intro: 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberikan tanda kasih, Anda dapat memberikannya melalui:',
     accounts: [
@@ -67,7 +66,7 @@ export const invitation = {
     ],
     address: {
       recipient: 'Arif Muhamad Thalhah',
-      phone: '0812-3456-7890',
+      phone: '0822-6863-3146',
       lines: 'Apartemen Center Point Tower A, No. 1016, Jl. Ahmad Yani No.Kav 20, RT.005/RW.002, Marga Jaya, Kec. Bekasi Sel., Kota Bks, Jawa Barat 17141',
     },
   },
