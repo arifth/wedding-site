@@ -5,7 +5,7 @@
 html.lenis, html.lenis body { height: auto; }
 body { font-family: Inter, sans-serif; color: var(--ink); background: var(--green-100); line-height: 1.6; }
 .page { max-width: 480px; margin: 0 auto; background: var(--green-100); overflow-x: hidden; }
-.script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+.script { font-family: 'Parisienne', cursive; font-weight: 400; }
 .title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; line-height: 1.25; }
 .eyebrow { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
 .small { font-size: .85rem; opacity: .85; }
@@ -72,3 +72,5 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .gift-number { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; letter-spacing: .06em; }
 .btn-sm { padding: 8px 18px; font-size: .8rem; margin-top: 4px; }
 .story-title { font-size: 2.2rem; font-weight: 700; line-height: 1.1; letter-spacing: .02em; }
+.couple-note { margin-top: 8px; line-height: 1.7; }
+.dress-code { margin: 8px 0; padding: 14px 16px; border-radius: 12px; background: var(--green-100); display: flex; flex-direction: column; gap: 6px; }

@@ -56,10 +56,6 @@ function Expanded({ item, idx, rect, onClose }) {
       <button className="icon-btn expanded-ui expanded-close" onClick={close} aria-label="Tutup">
         <CloseIcon />
       </button>
-      <div className="deck-caption expanded-caption expanded-ui">
-        <h3>{item.title}</h3>
-        <p>{item.desc}</p>
-      </div>
     </div>,
     document.body,
   )
@@ -164,10 +160,6 @@ export default function Gallery() {
             {it.video && (
               <video className="deck-media" src={it.video} poster={it.src} muted playsInline preload="metadata" />
             )}
-            <div className="deck-caption">
-              <h3>{it.title}</h3>
-              <p>{it.desc}</p>
-            </div>
           </div>
         ))}
       </div>
