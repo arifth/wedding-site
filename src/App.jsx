@@ -39,8 +39,8 @@ export default function App() {
           <Couple />
           <Events />
           <Gallery />
-          <Gift />
           <Rsvp />
+          <Gift />
           <Footer />
         </div>
       )}

@@ -52,6 +52,11 @@ export default function Events() {
             <h3>{ev.tab}</h3>
             <p>{ev.date}</p>
             <p>{ev.time}</p>
+            <div className="dress-code">
+              <p className="eyebrow">{inv.dressCode.title}</p>
+              <p className="small">{inv.dressCode.note}</p>
+              <p className="small"><strong>Dress code: {inv.dressCode.code}</strong> ({inv.dressCode.tip})</p>
+            </div>
             <p className="eyebrow">Bertempat di</p>
             <p><strong>{ev.venue}</strong></p>
             <p className="small">{ev.address}</p>

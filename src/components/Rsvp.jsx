@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useReveal from '../hooks/useReveal.js'
+import { invitation as inv } from '../data/invitation.js'
 
 export default function Rsvp() {
   const ref = useReveal()
@@ -13,6 +14,7 @@ export default function Rsvp() {
     <section id="rsvp" className="section" ref={ref}>
       <p data-reveal className="eyebrow">RSVP</p>
       <h2 data-reveal className="title">Konfirmasi Kehadiran</h2>
+      <p data-reveal className="small">{inv.rsvpNote}</p>
       {sent ? (
         <p data-reveal className="card">Terima kasih atas konfirmasinya.</p>
       ) : (

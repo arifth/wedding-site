@@ -7,8 +7,17 @@ export const invitation = {
   salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
   salamClosing: "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
   opening: 'Maha Suci Allah SWT yang menciptakan manusia berpasang-pasangan.',
-  invite: 'Kami mengharap kehadiran Bapak/Ibu/Saudara/Saudari pada acara Akad & Intimate Wedding:',
-  thanks: 'Atas kehadiran serta doa restunya, kami mengucapkan banyak terimakasih.',
+  heroTagline: 'We would love for you to be there—not just as a guest, but to mingle, share stories, and celebrate this special milestone with us.',
+  invite: 'Dengan memohon rahmat dan ridho Allah SWT, serta rasa syukur atas perjalanan yang telah mempertemukan kami, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan menjadi bagian dari perayaan langkah awal hidup baru kami pada acara Akad & Intimate Mingle Wedding:',
+  coupleNote: 'Tanpa mengurangi rasa hormat, acara ini diselenggarakan secara intimate berkonsep Syukuran & Ramah Tamah (Intimate Mingle Wedding). Acara ini kami rancang dengan nuansa simple, fun, hangat, dan penuh kekeluargaan yang dihadiri khusus oleh keluarga, kerabat, serta sahabat terdekat. Kami sangat menyambut kehadiran Bapak/Ibu/Saudara/i untuk berbaur, berbincang santai, dan menikmati hidangan bersama kami.',
+  dressCode: {
+    title: 'Celebration Note & Dress Code',
+    note: 'We are hosting a relaxed, mingle-style celebration so we can freely catch up, share stories, and enjoy the afternoon together.',
+    code: 'Smart Casual / Semi-Formal',
+    tip: 'Comfortable footwear is highly encouraged!',
+  },
+  rsvpNote: 'Karena acara ini diselenggarakan secara intimate bagi orang-orang terdekat, konfirmasi kehadiran Bapak/Ibu/Saudara/i sangat membantu kami dalam menyiapkan kenyamanan tempat dan hidangan.',
+  thanks: 'Tiada kesan yang paling indah selain kehangatan canda tawa serta doa restu dari keluarga, kerabat, dan sahabat terdekat di hari bahagia kami. Doa baik dari Bapak/Ibu/Saudara/i menjadi bekal berharga bagi kami dalam membangun keluarga yang sakinah, mawaddah, warahmah. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih yang sebesar-besarnya.',
   people: [
     {
       role: 'Mempelai Pria',
@@ -26,7 +35,7 @@ export const invitation = {
       key: 'akad',
       tab: 'Akad Nikah',
       date: 'Minggu, 20 Desember 2026',
-      time: 'Pukul 07.30 WIB',
+      time: 'Pukul 07.30 - 09.00 WIB',
       venue: 'Masjid Baiturrahman Grand Galaxy',
       address: 'Jl. Taman Agave VIII, RT.006/RW.014, Jaka Setia, Kec. Bekasi Sel., Kota Bks, Jawa Barat 17147',
       map: mapsUrl('Masjid Baiturrahman Grand Galaxy, Jl. Taman Agave VIII, Bekasi Selatan'),

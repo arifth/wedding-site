@@ -15,6 +15,7 @@ export default function Couple() {
           </article>
         </div>
       ))}
+      <p data-reveal className="small couple-note">{inv.coupleNote}</p>
     </section>
   )
 }
