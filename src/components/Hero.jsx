@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { invitation as inv } from '../data/invitation.js'
 import ScriptName from './ScriptName.jsx'
+import { guestName } from '../lib/guest.js'
 
 export default function Hero({ ready, onOpen }) {
   const ref = useRef(null)
@@ -28,6 +29,12 @@ export default function Hero({ ready, onOpen }) {
       <p data-hero className="eyebrow">Akad &amp; Intimate Wedding</p>
       <h1 data-hero className="script"><ScriptName text={inv.shortNames} /></h1>
       <p data-hero>{inv.dateLong}</p>
+      {guestName && (
+        <div data-hero className="hero-guest">
+          <p className="eyebrow">Kepada Yth.</p>
+          <p className="hero-guest-name">{guestName}</p>
+        </div>
+      )}
       <p data-hero className="small">{inv.heroTagline}</p>
       <button data-hero className="btn btn-light" type="button" onClick={open} disabled={!ready}>Buka Undangan</button>
     </header>

@@ -8,6 +8,7 @@ import Hero from './components/Hero.jsx'
 import Greeting from './components/Greeting.jsx'
 import Couple from './components/Couple.jsx'
 import Events from './components/Events.jsx'
+import DressCode from './components/DressCode.jsx'
 import Gallery from './components/Gallery.jsx'
 import Gift from './components/Gift.jsx'
 import Rsvp from './components/Rsvp.jsx'
@@ -38,6 +39,7 @@ export default function App() {
           <Greeting />
           <Couple />
           <Events />
+          <DressCode />
           <Gallery />
           <Rsvp />
           <Gift />

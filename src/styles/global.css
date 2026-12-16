@@ -74,3 +74,13 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .story-title { font-size: 2.2rem; font-weight: 700; line-height: 1.1; letter-spacing: .02em; }
 .couple-note { margin-top: 8px; line-height: 1.7; }
 .dress-code { margin: 8px 0; padding: 14px 16px; border-radius: 12px; background: var(--green-100); display: flex; flex-direction: column; gap: 6px; }
+.hero-guest { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.hero-guest-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-error { color: #b3261e; font-size: .85rem; }
+.dc-table { gap: 0; padding: 0; overflow: hidden; }
+.dc-row { padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+.dc-row + .dc-row { border-top: 1px solid #dfe8e5; }
+.palette { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
+.palette li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--green-900); }
