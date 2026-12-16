@@ -13,7 +13,7 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
   gap: 12px; padding: 32px; text-align: center; color: var(--white);
   /* Solid green at the top (text sits there), fading out towards the bottom to reveal the couple. */
   background:
-    linear-gradient(180deg, var(--green-900) 0%, var(--green-900) 28%, rgb(47 90 82 / .7) 52%, rgb(47 90 82 / .4) 100%),
+    linear-gradient(180deg, var(--green-900) 0%, var(--green-900) 28%, rgb(47 90 82 / .6) 52%, rgb(47 90 82 / .3) 100%),
     url('/media/bg-envelope.jpg') center bottom / contain no-repeat,
     var(--green-900); }
 .hero h1 { font-size: 3.4rem; line-height: 1.1; }
