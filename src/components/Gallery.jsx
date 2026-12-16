@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import useReveal from '../hooks/useReveal.js'
 import { invitation as inv } from '../data/invitation.js'
 
@@ -62,6 +63,7 @@ function Expanded({ item, idx, rect, onClose }) {
 }
 
 const VISIBLE = 3 // cards shown in the stack, the rest are hidden behind
+const INTRO_ROTATION = 8 // degrees the cards start rotated by before they settle
 // Resting pose per depth: the top card is solid and in colour, the ones behind fan out in grey.
 const POSES = [
   { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, filter: 'grayscale(0) brightness(1)' },
@@ -88,18 +90,48 @@ export default function Gallery() {
     setExpanded({ idx, rect: cards.current[idx].getBoundingClientRect() })
   }
 
+  const deckRef = useRef(null)
+  const orderRef = useRef(order)
+  orderRef.current = order
+  const entered = useRef(false)
+
+  const poseOf = (depth) => {
+    const pose = POSES[Math.min(depth, VISIBLE - 1)]
+    return { ...pose, opacity: depth < VISIBLE ? pose.opacity : 0, zIndex: items.length - depth }
+  }
+
   // Lay the stack out: each card sits a little lower and smaller than the one above it.
-  useLayoutEffect(() => {
-    order.forEach((idx, depth) => {
-      const pose = POSES[Math.min(depth, VISIBLE - 1)]
+  const layout = (vars) => {
+    orderRef.current.forEach((idx, depth) => {
       gsap.to(cards.current[idx], {
-        ...pose,
-        opacity: depth < VISIBLE ? pose.opacity : 0,
-        zIndex: items.length - depth,
+        ...poseOf(depth),
         duration: 0.6, ease: 'power3.out', overwrite: true,
         onComplete: () => { busy.current = false },
+        ...(typeof vars === 'function' ? vars(depth) : vars),
       })
     })
+  }
+
+  // Intro: the stack starts slightly rotated and settles into its resting shape when it scrolls into view.
+  useLayoutEffect(() => {
+    orderRef.current.forEach((idx, depth) => {
+      const pose = poseOf(depth)
+      gsap.set(cards.current[idx], { ...pose, rotation: pose.rotation + INTRO_ROTATION })
+    })
+    const st = ScrollTrigger.create({
+      trigger: deckRef.current,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        entered.current = true
+        layout((depth) => ({ duration: 1.1, ease: 'power2.inOut', delay: (VISIBLE - 1 - Math.min(depth, VISIBLE - 1)) * 0.1 }))
+      },
+    })
+    return () => st.kill()
+  }, [])
+
+  useLayoutEffect(() => {
+    if (entered.current) layout()
   }, [order])
 
   const down = (e, idx) => {
@@ -145,7 +177,7 @@ export default function Gallery() {
   return (
     <section className="section deck-wrap" ref={ref}>
       <h2 data-reveal className="title story-title">Our Story</h2>
-      <div data-reveal className="deck">
+      <div data-reveal className="deck" ref={deckRef}>
         {items.map((it, idx) => (
           <div
             key={it.title}

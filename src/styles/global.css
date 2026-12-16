@@ -11,7 +11,11 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .small { font-size: .85rem; opacity: .85; }
 .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center;
   gap: 12px; padding: 32px; text-align: center; color: var(--white);
-  background: linear-gradient(180deg, var(--green-900), var(--green-700)); }
+  /* Solid green at the top (text sits there), fading out towards the bottom to reveal the couple. */
+  background:
+    linear-gradient(180deg, var(--green-900) 0%, var(--green-900) 28%, rgb(47 90 82 / .6) 52%, rgb(47 90 82 / .3) 100%),
+    url('/media/bg-envelope.jpg') center bottom / contain no-repeat,
+    var(--green-900); }
 .hero h1 { font-size: 3.4rem; line-height: 1.1; }
 .section { padding: 56px 24px; display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: stretch; }
 .card { background: var(--white); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / .06); }
@@ -73,4 +77,18 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .btn-sm { padding: 8px 18px; font-size: .8rem; margin-top: 4px; }
 .story-title { font-size: 2.2rem; font-weight: 700; line-height: 1.1; letter-spacing: .02em; }
 .couple-note { margin-top: 8px; line-height: 1.7; }
-.dress-code { margin: 8px 0; padding: 14px 16px; border-radius: 12px; background: var(--green-100); display: flex; flex-direction: column; gap: 6px; }
+.hero-guest { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.hero-guest-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-error { color: #b3261e; font-size: .85rem; }
+.dc-table { gap: 0; padding: 0; overflow: hidden; }
+.dc-row { padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+.dc-row + .dc-row { border-top: 1px solid #dfe8e5; }
+.palette { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
+.palette li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--green-900); }
+.em { font-weight: 700; color: #111; }
+/* The cover text block starts 20% of the screen height from the top. */
+.hero { justify-content: flex-start; padding-top: 20vh; padding-top: 20svh; }
+.hero-content { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.gold { color: #d4af37; } /* the "&" between the names */

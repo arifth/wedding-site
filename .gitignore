@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 *.mov
+.env
+.env.*
+!.env.example
