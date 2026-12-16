@@ -92,3 +92,12 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .hero { justify-content: flex-start; padding-top: 20vh; padding-top: 20svh; }
 .hero-content { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .gold { color: #d4af37; } /* the "&" between the names */
+.wishes { display: flex; flex-direction: column; gap: 12px; max-height: 420px; overflow-y: auto; padding: 4px; text-align: left; }
+.wish { background: var(--white); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 16px rgb(0 0 0 / .05); }
+.wish header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wish-name { overflow-wrap: anywhere; }
+.wish-msg { font-size: .9rem; white-space: pre-line; overflow-wrap: anywhere; }
+.wish-date { font-size: .7rem; opacity: .55; }
+.badge { flex: none; font-size: .65rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.badge-yes { background: #dcefe6; color: var(--green-900); }
+.badge-no { background: #eceaea; color: #666; }

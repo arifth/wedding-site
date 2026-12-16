@@ -5,7 +5,9 @@ Panduan men-deploy backend konfirmasi kehadiran: tabel `rsvps` dan Edge Function
 | Bagian | Lokasi di repo |
 |---|---|
 | Migrasi tabel | `supabase/migrations/20261213000000_create_rsvps.sql` |
-| Edge Function | `supabase/functions/submit-rsvp/index.ts` |
+| Migrasi kolom moderasi | `supabase/migrations/20261214000000_rsvps_hidden.sql` |
+| Edge Function (simpan) | `supabase/functions/submit-rsvp/index.ts` |
+| Edge Function (daftar ucapan) | `supabase/functions/list-rsvps/index.ts` |
 | Pemanggil di frontend | `src/lib/rsvp.js` |
 
 Alur data: form RSVP → `POST {SUPABASE_URL}/functions/v1/submit-rsvp` → fungsi memvalidasi → upsert ke tabel `rsvps` memakai service role. Tabel memakai RLS tanpa kebijakan, jadi browser tidak bisa membaca atau menulis tabel secara langsung.
@@ -24,6 +26,7 @@ Pilih salah satu.
 **A. SQL Editor (paling mudah)**
 1. Buka Dashboard → **SQL Editor** → New query.
 2. Tempel seluruh isi `supabase/migrations/20261213000000_create_rsvps.sql`, lalu **Run**.
+3. Ulangi untuk `supabase/migrations/20261214000000_rsvps_hidden.sql` (menambah kolom `hidden` untuk moderasi ucapan). Urutan harus sesuai nama file.
 
 **B. CLI**
 ```bash
@@ -38,9 +41,12 @@ Perintah ini meminta database password project. Kalau CLI mengeluh belum ada `su
 
 ```bash
 supabase functions deploy submit-rsvp --project-ref <ref>
+supabase functions deploy list-rsvps --project-ref <ref>
 ```
 
-Fungsi ini memakai JWT bawaan (`verify_jwt` aktif). Setiap permintaan wajib membawa anon key, dan `src/lib/rsvp.js` sudah mengirimnya. Jangan menambahkan `--no-verify-jwt`.
+`list-rsvps` dipakai seksi "Ucapan & Doa" di situs. Fungsi ini hanya mengembalikan nama, status hadir, pesan, dan tanggal (maksimal 100 terbaru), tanpa jumlah tamu dan tanpa `invited_as`. Entri dengan `hidden = true` tidak ikut tampil.
+
+Kedua fungsi memakai JWT bawaan (`verify_jwt` aktif). Setiap permintaan wajib membawa anon key, dan `src/lib/rsvp.js` sudah mengirimnya. Jangan menambahkan `--no-verify-jwt`.
 
 ### Secret (opsional)
 
@@ -98,6 +104,10 @@ select count(*) filter (where attending)  as hadir,
        coalesce(sum(guests) filter (where attending), 0) as total_tamu
 from public.rsvps;
 ```
+
+### Moderasi ucapan
+
+Untuk menyembunyikan ucapan dari situs: Table Editor → `rsvps` → ubah kolom `hidden` menjadi `true` pada barisnya. Perubahan terlihat di situs dalam sekitar 30 detik (cache fungsi).
 
 ## 7. Update berikutnya
 

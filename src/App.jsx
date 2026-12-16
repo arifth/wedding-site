@@ -12,6 +12,7 @@ import DressCode from './components/DressCode.jsx'
 import Gallery from './components/Gallery.jsx'
 import Gift from './components/Gift.jsx'
 import Rsvp from './components/Rsvp.jsx'
+import Wishes from './components/Wishes.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
           <Gallery />
           <Rsvp />
           <Gift />
+          <Wishes />
           <Footer />
         </div>
       )}
