@@ -26,17 +26,19 @@ export default function Hero({ ready, onOpen }) {
   }
   return (
     <header className="hero" ref={ref}>
-      <p data-hero className="eyebrow">Akad &amp; Intimate Wedding</p>
-      <h1 data-hero className="script"><ScriptName text={inv.shortNames} /></h1>
-      <p data-hero>{inv.dateLong}</p>
-      {guestName && (
-        <div data-hero className="hero-guest">
-          <p className="eyebrow">Kepada Yth.</p>
-          <p className="hero-guest-name">{guestName}</p>
-        </div>
-      )}
-      <p data-hero className="small">{inv.heroTagline}</p>
-      <button data-hero className="btn btn-light" type="button" onClick={open} disabled={!ready}>Buka Undangan</button>
+      <div className="hero-content">
+        <p data-hero className="eyebrow">Akad &amp; Intimate Wedding</p>
+        <h1 data-hero className="script"><ScriptName text={inv.shortNames} /></h1>
+        <p data-hero>{inv.dateLong}</p>
+        {guestName && (
+          <div data-hero className="hero-guest">
+            <p className="eyebrow">Kepada Yth.</p>
+            <p className="hero-guest-name">{guestName}</p>
+          </div>
+        )}
+        <p data-hero className="small">{inv.heroTagline}</p>
+        <button data-hero className="btn btn-light" type="button" onClick={open} disabled={!ready}>Buka Undangan</button>
+      </div>
     </header>
   )
 }

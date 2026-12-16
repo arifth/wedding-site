@@ -88,3 +88,4 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .palette li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .swatch { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--green-900); }
 .em { font-weight: 700; color: #111; }
+.hero-content { display: flex; flex-direction: column; align-items: center; gap: 12px; transform: translateY(-30vh); transform: translateY(-30svh); } /* all cover text sits 30% of the screen higher */
