@@ -1,6 +1,19 @@
 const URL_BASE = import.meta.env.VITE_SUPABASE_URL
 const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
 
+export const RSVP_SUBMITTED_EVENT = 'rsvp:submitted'
+export const isRsvpConfigured = Boolean(URL_BASE && ANON_KEY)
+
+// Loads the public guestbook from the `list-rsvps` Edge Function: [{ name, attending, message, created_at }].
+export async function fetchRsvps() {
+  const res = await fetch(`${URL_BASE}/functions/v1/list-rsvps`, {
+    headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+  })
+  if (!res.ok) throw new Error('Gagal memuat ucapan.')
+  const body = await res.json()
+  return body.items ?? []
+}
+
 // Sends the RSVP to the `submit-rsvp` Supabase Edge Function. Throws an Error with a user-facing message on failure.
 export async function submitRsvp({ name, guests, attending, message, invitedAs, website }) {
   if (!URL_BASE || !ANON_KEY) throw new Error('Layanan konfirmasi belum dikonfigurasi.')
@@ -18,4 +31,5 @@ export async function submitRsvp({ name, guests, attending, message, invitedAs, 
     const body = await res.json().catch(() => ({}))
     throw new Error(body.error || 'Konfirmasi gagal dikirim. Silakan coba lagi.')
   }
+  window.dispatchEvent(new Event(RSVP_SUBMITTED_EVENT)) // lets the guestbook refresh
 }
