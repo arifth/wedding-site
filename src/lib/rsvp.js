@@ -1,4 +1,12 @@
-const URL_BASE = import.meta.env.VITE_SUPABASE_URL
+// Keep only the origin (https://<ref>.supabase.co), so a value pasted with a path such as
+// ".../functions/v1/submit-rsvp" or a trailing slash still produces correct function URLs.
+const URL_BASE = (() => {
+  try {
+    return new URL(import.meta.env.VITE_SUPABASE_URL).origin
+  } catch {
+    return ''
+  }
+})()
 const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
 
 export const RSVP_SUBMITTED_EVENT = 'rsvp:submitted'

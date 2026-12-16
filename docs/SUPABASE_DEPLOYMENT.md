@@ -61,7 +61,7 @@ Setelah mengubah secret, deploy ulang fungsi.
 ## 4. Isi variabel frontend
 
 Ambil dua nilai dari Dashboard → **Project Settings → API**:
-- **Project URL** → `VITE_SUPABASE_URL`
+- **Project URL** → `VITE_SUPABASE_URL`. Isi hanya `https://<ref>.supabase.co`, tanpa `/functions/v1/...`. Kode mengambil bagian origin-nya saja, tapi nilai yang bersih lebih aman.
 - **anon public key** → `VITE_SUPABASE_ANON_KEY`
 
 **Produksi (GitHub Actions):** Settings → Secrets and variables → Actions → New repository secret. Buat `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`. Workflow `.github/workflows/deploy.yml` meneruskannya ke langkah build.
