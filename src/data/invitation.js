@@ -80,7 +80,7 @@ export const invitation = {
     address: {
       recipient: 'Arif Muhamad Thalhah',
       phone: '0822-6863-3146',
-      lines: 'Apartemen Center Point Tower A, No. 1016, Jl. Ahmad Yani No.Kav 20, RT.005/RW.002, Marga Jaya, Kec. Bekasi Sel., Kota Bks, Jawa Barat 17141',
+      lines: 'Apartemen Center Point Tower A, Unit 1016, Jl. Ahmad Yani No.Kav 20, RT.005/RW.002, Marga Jaya, Kec. Bekasi Sel., Kota Bks, Jawa Barat 17141',
     },
   },
 }
