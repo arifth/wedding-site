@@ -73,7 +73,6 @@ body { font-family: Inter, sans-serif; color: var(--ink); background: var(--gree
 .btn-sm { padding: 8px 18px; font-size: .8rem; margin-top: 4px; }
 .story-title { font-size: 2.2rem; font-weight: 700; line-height: 1.1; letter-spacing: .02em; }
 .couple-note { margin-top: 8px; line-height: 1.7; }
-.dress-code { margin: 8px 0; padding: 14px 16px; border-radius: 12px; background: var(--green-100); display: flex; flex-direction: column; gap: 6px; }
 .hero-guest { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
 .hero-guest-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

@@ -10,12 +10,6 @@ export const invitation = {
   heroTagline: 'We would love for you to be there—not just as a guest, but to mingle, share stories, and celebrate this special milestone with us.',
   invite: 'Dengan memohon rahmat dan ridho Allah SWT, serta rasa syukur atas perjalanan yang telah mempertemukan kami, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan menjadi bagian dari perayaan langkah awal hidup baru kami pada acara Akad & Intimate Mingle Wedding:',
   coupleNote: 'Tanpa mengurangi rasa hormat, acara ini diselenggarakan secara intimate berkonsep Syukuran & Ramah Tamah (Intimate Mingle Wedding). Acara ini kami rancang dengan nuansa simple, fun, hangat, dan penuh kekeluargaan yang dihadiri khusus oleh keluarga, kerabat, serta sahabat terdekat. Kami sangat menyambut kehadiran Bapak/Ibu/Saudara/i untuk berbaur, berbincang santai, dan menikmati hidangan bersama kami.',
-  dressCode: {
-    title: 'Celebration Note & Dress Code',
-    note: 'We are hosting a relaxed, mingle-style celebration so we can freely catch up, share stories, and enjoy the afternoon together.',
-    code: 'Smart Casual / Semi-Formal',
-    tip: 'Comfortable footwear is highly encouraged!',
-  },
   guestDressCode: {
     rows: [
       { who: 'Pria', text: 'Menggunakan Kemeja atau Batik' },
