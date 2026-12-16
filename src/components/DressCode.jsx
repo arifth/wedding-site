@@ -3,6 +3,10 @@ import { invitation as inv } from '../data/invitation.js'
 
 const { guestDressCode: dc } = inv
 
+// Turns "a **b** c" into text with <strong>b</strong>.
+const rich = (text) =>
+  text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i} className="em">{part}</strong> : part))
+
 export default function DressCode() {
   const ref = useReveal()
   return (
@@ -31,8 +35,8 @@ export default function DressCode() {
         </ul>
       </div>
 
-      <p data-reveal className="small">{dc.advice}</p>
-      <p data-reveal className="small">{dc.avoid}</p>
+      <p data-reveal className="small">{rich(dc.advice)}</p>
+      <p data-reveal className="small">{rich(dc.avoid)}</p>
     </section>
   )
 }

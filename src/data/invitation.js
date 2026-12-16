@@ -25,8 +25,9 @@ export const invitation = {
       { name: 'Light Gray', hex: '#F2F2F2' },
       { name: 'Light Taupe', hex: '#E4D9D6' },
     ],
-    advice: 'Disarankan untuk menggunakan warna netral, pastel, nude, dan cerah.',
-    avoid: 'Kami sangat menghargai jika para tamu tidak menggunakan warna hitam dan bold.',
+    // **word** renders bold.
+    advice: 'Disarankan untuk menggunakan warna **netral**, **pastel**, **nude**, dan **cerah**.',
+    avoid: 'Kami sangat menghargai jika para tamu tidak menggunakan warna **hitam** dan **bold**.',
   },
   rsvpNote: 'Karena acara ini diselenggarakan secara intimate bagi orang-orang terdekat, konfirmasi kehadiran Bapak/Ibu/Saudara/i sangat membantu kami dalam menyiapkan kenyamanan tempat dan hidangan.',
   thanks: 'Tiada kesan yang paling indah selain kehangatan canda tawa serta doa restu dari keluarga, kerabat, dan sahabat terdekat di hari bahagia kami. Doa baik dari Bapak/Ibu/Saudara/i menjadi bekal berharga bagi kami dalam membangun keluarga yang sakinah, mawaddah, warahmah. Atas kehadiran serta doa restunya, kami mengucapkan terima kasih yang sebesar-besarnya.',

@@ -8,6 +8,7 @@ const FONTS = [
   '400 1em Inter',
   '500 1em Inter',
   '600 1em Inter',
+  '700 1em Inter',
 ]
 const TIMEOUT_MS = 8000 // give up waiting so a blocked font host never traps the visitor
 
